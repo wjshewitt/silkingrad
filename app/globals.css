@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* MapLibre GL CSS */
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+  background: #000;
+}
+
+body {
+  @apply bg-cinema text-white antialiased;
+}
+
+/* Glassmorphism helpers */
+.glass-card {
+  @apply bg-white/5 border border-white/10 backdrop-blur-xl rounded-[24px] shadow-floating;
+}
+
+.btn-glass {
+  @apply bg-white/10 border border-white/15 backdrop-blur-xl hover:bg-white/15 transition-colors duration-200;
+}
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(180deg, #a7f3ff 0%, #00d4ff 50%, #00a3ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* MapLibre tweaks */
+.maplibregl-ctrl-attrib,
+.maplibregl-ctrl-logo {
+  filter: saturate(0.9) brightness(0.95);
+}
+
+.maplibregl-canvas {
+  border-radius: 24px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 212, 255, 0.5),
+    rgba(0, 212, 255, 0.25)
+  );
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.06);
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Custom color utilities */
+.text-electric {
+  color: #00d4ff;
+}
+
+.text-azure {
+  color: #0099cc;
+}
+
+.text-emerald {
+  color: #10b981;
+}
+
+.bg-electric\/20 {
+  background-color: rgba(0, 212, 255, 0.2);
+}
+
+.bg-azure\/20 {
+  background-color: rgba(0, 153, 204, 0.2);
+}
+
+.bg-emerald\/20 {
+  background-color: rgba(16, 185, 129, 0.2);
+}
+
+.border-electric\/40 {
+  border-color: rgba(0, 212, 255, 0.4);
+}
+
+.border-azure\/40 {
+  border-color: rgba(0, 153, 204, 0.4);
+}
+
+.border-emerald\/40 {
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+/* Panel overflow prevention */
+.minimized-panel {
+  @apply max-w-[200px] max-h-[40px] overflow-hidden;
+}
+
+/* Ensure panels stay within viewport bounds */
+.panel-container {
+  @apply max-w-[calc(100vw-2rem)] max-h-[calc(100vh-2rem)] overflow-hidden;
+}
+
+/* Prevent content overflow in glass cards */
+.glass-card {
+  @apply overflow-hidden;
+}
+
+/* Ensure proper pointer events for map interactions */
+.map-container {
+  pointer-events: auto;
+}
+
+/* Allow map interactions through overlay panels */
+.panel-overlay {
+  pointer-events: none;
+}
+
+/* Ensure panels can receive events when needed */
+.panel-content {
+  pointer-events: auto;
+}
+
+/* Fix for drag handles to prevent interference */
+.drag-handle {
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}

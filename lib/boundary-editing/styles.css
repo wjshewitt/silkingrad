@@ -1,0 +1,306 @@
+/**
+ * CSS styles for boundary editing components
+ * 
+ * Provides styling for editing controls and UI elements that complement
+ * the MapLibre GL JS / MapboxDraw rendered features.
+ */
+
+/* Boundary Editor Container */
+.boundary-editor {
+  position: relative;
+}
+
+/* Edit Controls */
+.boundary-edit-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 12px;
+  border-radius: 6px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.boundary-btn {
+  background: #00D4FF;
+  border: none;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 70px;
+  justify-content: center;
+}
+
+.boundary-btn:hover:not(:disabled) {
+  background: #00B8E6;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 212, 255, 0.3);
+}
+
+.boundary-btn:active:not(:disabled) {
+  transform: translateY(0);
+  background: #0099CC;
+}
+
+.boundary-btn:disabled {
+  background: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.5);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Specific button styles */
+.boundary-btn-undo {
+  background: #666;
+}
+
+.boundary-btn-undo:hover:not(:disabled) {
+  background: #777;
+}
+
+.boundary-btn-redo {
+  background: #666;
+}
+
+.boundary-btn-redo:hover:not(:disabled) {
+  background: #777;
+}
+
+.boundary-btn-finish {
+  background: #00C851;
+}
+
+.boundary-btn-finish:hover:not(:disabled) {
+  background: #00A844;
+}
+
+/* Control Panel Styles (for examples) */
+.control-panel {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.9);
+  padding: 20px;
+  border-radius: 8px;
+  color: white;
+  min-width: 250px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.control-panel h3 {
+  margin: 0 0 15px 0;
+  font-size: 16px;
+  color: #00D4FF;
+  font-weight: 600;
+}
+
+.control-panel h4 {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  color: #00D4FF;
+  font-weight: 500;
+}
+
+.control-panel label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.control-panel input[type="checkbox"] {
+  margin-right: 8px;
+  accent-color: #00D4FF;
+}
+
+.control-panel ul {
+  font-size: 12px;
+  margin: 0;
+  padding-left: 16px;
+  line-height: 1.4;
+}
+
+.control-panel li {
+  margin-bottom: 4px;
+}
+
+/* Status Display */
+.status-display {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: rgba(0, 0, 0, 0.9);
+  padding: 15px;
+  border-radius: 8px;
+  color: white;
+  font-size: 12px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.status-display div {
+  margin-bottom: 4px;
+}
+
+.status-display div:last-child {
+  margin-bottom: 0;
+}
+
+.status-display strong {
+  color: #00D4FF;
+  font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .control-panel {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    min-width: auto;
+    max-width: none;
+    z-index: 1000;
+  }
+  
+  .status-display {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    font-size: 11px;
+  }
+  
+  .boundary-edit-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .boundary-btn {
+    font-size: 12px;
+    padding: 6px 10px;
+    min-width: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .control-panel {
+    padding: 15px;
+  }
+  
+  .control-panel h3 {
+    font-size: 14px;
+  }
+  
+  .boundary-edit-controls {
+    padding: 8px;
+    gap: 6px;
+  }
+  
+  .boundary-btn {
+    padding: 6px 8px;
+    font-size: 11px;
+    min-width: 55px;
+  }
+}
+
+/* Focus and Accessibility */
+.boundary-btn:focus-visible {
+  outline: 2px solid #00D4FF;
+  outline-offset: 2px;
+}
+
+.control-panel input[type="checkbox"]:focus-visible {
+  outline: 2px solid #00D4FF;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Animation for smooth state transitions */
+.boundary-editor .boundary-edit-controls {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .boundary-btn {
+    border: 2px solid white;
+  }
+  
+  .boundary-btn:disabled {
+    border-color: #666;
+  }
+  
+  .control-panel,
+  .status-display,
+  .boundary-edit-controls {
+    border: 2px solid white;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .boundary-btn {
+    transition: none;
+  }
+  
+  .boundary-btn:hover:not(:disabled) {
+    transform: none;
+  }
+  
+  .boundary-editor .boundary-edit-controls {
+    animation: none;
+  }
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: light) {
+  .control-panel,
+  .status-display,
+  .boundary-edit-controls {
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+  }
+  
+  .control-panel h3,
+  .control-panel h4,
+  .status-display strong {
+    color: #0099CC;
+  }
+  
+  .boundary-btn-undo,
+  .boundary-btn-redo {
+    background: #333;
+    color: white;
+  }
+  
+  .boundary-btn-undo:hover:not(:disabled),
+  .boundary-btn-redo:hover:not(:disabled) {
+    background: #444;
+  }
+}
